@@ -562,15 +562,15 @@ export default function InventoryManager({
       {/* Main product creation modal form */}
       {isFormOpen && (
         <div className="fixed inset-0 z-55 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100 dark:border-slate-800 animate-fade-in">
-            <div className="p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100 dark:border-slate-800 animate-fade-in flex flex-col max-h-[90vh]">
+            <div className="p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 shrink-0">
               <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">
                 {editingProduct ? 'Ubah Informasi Produk' : 'Tambah Produk Inventaris'}
               </h3>
               <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">Konfigurasikan HPP, harga jual, dan stok pengaman produk.</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="p-5 space-y-4">
+            <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block mb-1">Kode SKU / Barcode</label>
@@ -857,11 +857,11 @@ export default function InventoryManager({
                 </div>
               </div>
 
-              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-805 dark:text-emerald-300 text-[10px] font-medium rounded-lg">
+              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300 text-[10px] font-medium rounded-lg">
                 * Keuntungan per pcs: <strong>Rp {Math.max(0, price - costPrice).toLocaleString('id-ID')}</strong>. Batas minimum pengaman stok berguna agar notifikasi peringatan berbunyi otomatis.
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
@@ -871,7 +871,7 @@ export default function InventoryManager({
                 </button>
                 <button
                   type="submit"
-                  className="p-2 px-5 bg-slate-805 dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-slate-750 text-white font-bold rounded-lg text-xs cursor-pointer transition-colors border dark:border-slate-700"
+                  className="p-2 px-5 bg-slate-800 dark:bg-slate-800 hover:bg-slate-900 dark:hover:bg-slate-750 text-white font-bold rounded-lg text-xs cursor-pointer transition-colors border dark:border-slate-700"
                 >
                   {editingProduct ? 'Simpan' : 'Tambahkan'}
                 </button>
